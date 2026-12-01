@@ -19,13 +19,13 @@ The server exposes Streamable HTTP at `http://localhost:8787/mcp`, documentation
 
 For separate hosting, build the included Dockerfile and deploy the container to a public HTTPS service. Set `SKYALO_MCP_PUBLIC_URL` to that service's full HTTPS MCP URL. The default container port is 8787 and the host can set `PORT`. The MCP server has no database or API keys. Update the bundle's `.mcp.json`, website links and submission fields together after the new deployment passes the same tests.
 
-The bundle currently references the verified existing Skyalo Claude MCP URL. The new independent server is runnable locally and packaged for deployment.
+The bundle points to the standalone Skyalo eSIM service deployed in its own Dokploy project. The existing Skyalo APIs supply the public catalog and device data.
 
 ## Verify
 
 ```sh
 npm test
-SKYALO_TEST_MCP_URL=https://skyalo.com/claude/mcp node --test test/connector.test.mjs
+SKYALO_TEST_MCP_URL=https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/mcp node --test test/connector.test.mjs
 claude plugin validate ./plugin
 ```
 

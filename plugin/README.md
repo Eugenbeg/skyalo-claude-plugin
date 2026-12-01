@@ -11,4 +11,4 @@ Connect **Skyalo Travel** from the plugin's Connectors section. No Skyalo accoun
 
 The connector shares a product link after you ask to open or buy a selected plan. Checkout and payment take place on Skyalo.
 
-[Documentation](https://skyalo.com/claude/docs) · [Privacy notice](https://skyalo.com/claude/privacy) · [Support](https://skyalo.com/en/contact)
+[Documentation](https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/docs) · [Privacy notice](https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/privacy) · [Support](https://skyalo.com/en/contact)

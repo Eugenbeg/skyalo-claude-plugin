@@ -10,11 +10,11 @@
 | Category | Travel |
 | Publisher | Epic Star LLC |
 | Website | https://skyalo.com/en |
-| Current MCP URL | https://skyalo.com/claude/mcp |
-| Documentation | https://skyalo.com/claude/docs |
-| Privacy | https://skyalo.com/claude/privacy |
+| MCP URL | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/mcp |
+| Documentation | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/docs |
+| Privacy | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/privacy |
 | Support | https://skyalo.com/en/contact |
-| Icon | [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
+| Icon | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/icon.png and [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
 | Transport | Streamable HTTP, one endpoint URL for all users |
 | Authentication | None |
 | Access | Nine read-only tools and ten prompts |
@@ -28,11 +28,11 @@ The connector asks for itinerary, plan filters, device model, or basic setup det
 - GitHub repository: `Eugenbeg/skyalo-claude-plugin`
 - Plugin path: `plugin`
 - Branch: `main`
-- Version: `1.0.1`
+- Version: `1.0.2`
 
 Anthropic asks for one submission per remote connector and one per plugin bundle. Submit both from the organization that should own the listings. Use the same MCP URL for both. GitHub can be private during review and must be public when the plugin is published.
 
-For independent hosting, deploy the server from this repository, test its public HTTPS endpoint, then update the MCP URL and documentation/privacy links in the bundle and these fields before filing. Use the current URLs above only if publishing with the existing Skyalo Claude service is explicitly intended.
+The MCP URL above serves the independent deployment. Use the same HTTPS endpoint in the connector listing and the plugin bundle.
 
 ## Reviewer examples
 

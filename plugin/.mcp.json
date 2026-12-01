@@ -2,7 +2,7 @@
   "mcpServers": {
     "skyalo-travel": {
       "type": "http",
-      "url": "https://skyalo.com/claude/mcp"
+      "url": "https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/mcp"
     }
   }
 }
