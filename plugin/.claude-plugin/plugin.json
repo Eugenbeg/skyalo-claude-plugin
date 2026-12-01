@@ -1,8 +1,8 @@
 {
   "name": "skyalo-esim-travel",
   "displayName": "Skyalo eSIM",
-  "version": "1.0.2",
-  "description": "Plan mobile data for an international trip, check eSIM compatibility, and find current Skyalo plans. Get help installing an eSIM or restoring mobile data.",
+  "version": "1.0.3",
+  "description": "Plan travel data, check eSIM compatibility, and browse Skyalo plans. Only the trip, device, or setup fields required by a tool are sent to the Skyalo-operated MCP service at skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io.",
   "author": {
     "name": "Epic Star LLC",
     "url": "https://skyalo.com/en"

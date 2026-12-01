@@ -28,7 +28,7 @@ The connector asks for itinerary, plan filters, device model, or basic setup det
 - GitHub repository: `Eugenbeg/skyalo-claude-plugin`
 - Plugin path: `plugin`
 - Branch: `main`
-- Version: `1.0.2`
+- Version: `1.0.3`
 
 Anthropic asks for one submission per remote connector and one per plugin bundle. Submit both from the organization that should own the listings. Use the same MCP URL for both. GitHub can be private during review and must be public when the plugin is published.
 
