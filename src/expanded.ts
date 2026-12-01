@@ -216,7 +216,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
 
   server.registerTool("browse_skyalo_destinations", {
     title: "Browse Skyalo destinations",
-    description: "Browse countries and regions currently represented in Skyalo's first-party catalog. Use for destination availability or discovery, not for individual plan comparison or purchase links.",
+    description: "Lists countries and regions currently represented in Skyalo's first-party catalog, with destination availability and starting prices.",
     inputSchema: {
       query: z.string().trim().max(80).optional(),
       destinationType: z.enum(["all", "country", "region"]).default("all"),
@@ -337,7 +337,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
 
   server.registerTool("build_multi_stop_skyalo_plan_map", {
     title: "Map Skyalo plans for several stops",
-    description: "Retrieve a small set of current first-party Skyalo plan options for each country in a multi-stop itinerary. Use for country-by-country planning; it does not claim cross-border coverage, compare other providers, or return purchase links.",
+    description: "Returns current Skyalo plan options for each country in a multi-stop itinerary. Coverage is reported per stop, and results omit purchase links.",
     inputSchema: {
       stops: z.array(z.object({
         destination: z.string().trim().min(1).max(80),
@@ -552,7 +552,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
 
   server.registerTool("check_multiple_devices_esim_readiness", {
     title: "Check a group of devices for eSIM readiness",
-    description: "Use only when the user provides two to six distinct phone models for a family or travel group. Never duplicate or pad a single model; for exactly one phone use check_esim_device_compatibility. Checks Skyalo's manufacturer-sourced catalog. Unknown remains unknown, and regional variants and carrier locks require confirmation.",
+    description: "Looks up two to six distinct phone models in Skyalo's manufacturer-sourced catalog for a family or travel group. Results distinguish unknown from incompatible and include regional-variant and carrier-lock caveats.",
     inputSchema: {
       devices: z.array(z.object({
         manufacturer: z.string().trim().min(1).max(40).optional(),
