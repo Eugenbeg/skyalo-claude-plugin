@@ -1,0 +1,12 @@
+{
+  "name": "skyalo-esim-travel",
+  "displayName": "Skyalo eSIM Travel Assistant",
+  "version": "1.0.0",
+  "description": "Plan mobile data for an international trip, check eSIM compatibility, and find current Skyalo plans. Get help installing an eSIM or restoring mobile data.",
+  "author": {
+    "name": "Epic Star LLC",
+    "url": "https://skyalo.com/en"
+  },
+  "homepage": "https://skyalo.com/claude/docs",
+  "privacyPolicyUrl": "https://skyalo.com/claude/privacy"
+}
