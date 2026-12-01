@@ -1,6 +1,6 @@
 # Skyalo for Claude
 
-Skyalo eSIM Travel Assistant is a Claude plugin with one travel skill and a read-only MCP connector. This repository holds the installable bundle, a separately deployable Node.js MCP server, and the directory submission details.
+Skyalo eSIM is a Claude plugin with one travel skill and a read-only MCP connector. This repository holds the installable bundle, a separately deployable Node.js MCP server, and the directory submission details.
 
 - [Claude plugin bundle](plugin/) contains the manifest, skill, icon, and remote connector reference.
 - [Submission details](submit/README.md) lists the catalog fields, test scenarios, and release steps.

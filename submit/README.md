@@ -4,7 +4,7 @@
 
 | Field | Value |
 | --- | --- |
-| Name | Skyalo eSIM Travel Assistant |
+| Name | Skyalo eSIM |
 | Suggested slug | skyalo-esim-travel |
 | One-liner | Plan mobile data for a trip, check your phone, and explore Skyalo travel eSIM plans. |
 | Category | Travel |
@@ -28,7 +28,7 @@ The connector asks for itinerary, plan filters, device model, or basic setup det
 - GitHub repository: `Eugenbeg/skyalo-claude-plugin`
 - Plugin path: `plugin`
 - Branch: `main`
-- Version: `1.0.0`
+- Version: `1.0.1`
 
 Anthropic asks for one submission per remote connector and one per plugin bundle. Submit both from the organization that should own the listings. Use the same MCP URL for both. GitHub can be private during review and must be public when the plugin is published.
 

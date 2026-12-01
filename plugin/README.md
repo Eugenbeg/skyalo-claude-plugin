@@ -1,4 +1,4 @@
-# Skyalo eSIM Travel Assistant
+# Skyalo eSIM
 
 Estimate how much mobile data you might need abroad, check if your phone supports an eSIM, and prepare for installation before departure. The Skyalo connector also shows current plan prices, data allowances, and validity for your itinerary. Plan comparisons cover Skyalo's own catalog.
 
