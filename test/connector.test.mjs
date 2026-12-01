@@ -55,6 +55,8 @@ test("Skyalo Claude connector protocol and travel scenarios", { timeout: 45000 }
 
   for (const tool of tools) {
     await t.test(tool.name, async () => {
+      assert.ok(tool.title, "Tool has a display title");
+      assert.equal(tool.annotations.title, tool.title);
       assert.equal(tool.annotations.readOnlyHint, true);
       assert.equal(tool.annotations.destructiveHint, false);
       const result = await client.callTool({ name: tool.name, arguments: scenarios[tool.name] });

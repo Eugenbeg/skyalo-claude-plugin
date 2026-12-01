@@ -223,7 +223,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
       locale: z.string().trim().min(2).max(20).default("en"),
       limit: z.number().int().min(1).max(40).default(20),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: true },
+    annotations: { title: "Browse Skyalo destinations", ...readOnlyAnnotations, openWorldHint: true },
   }, async (input) => {
     try {
       const url = httpsUrl(
@@ -267,7 +267,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
       locale: z.string().trim().min(2).max(20).default("en"),
       limit: z.number().int().min(2).max(8).default(6),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: true },
+    annotations: { title: "Compare Skyalo eSIM plans", ...readOnlyAnnotations, openWorldHint: true },
   }, async (input) => {
     try {
       const result = await fetchPlans({
@@ -347,7 +347,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
       planType: z.enum(["any", "fixed", "unlimited"]).default("any"),
       locale: z.string().trim().min(2).max(20).default("en"),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: true },
+    annotations: { title: "Map Skyalo plans for several stops", ...readOnlyAnnotations, openWorldHint: true },
   }, async (input) => {
     const stops = await Promise.all(input.stops.map(async (stop) => {
       try {
@@ -409,7 +409,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
       needSmsAccess: z.boolean().default(true),
       hotspotPlanned: z.boolean().default(false),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: false },
+    annotations: { title: "Build an eSIM installation checklist", ...readOnlyAnnotations, openWorldHint: false },
   }, async (input) => {
     const osSteps = input.deviceOs === "ios"
       ? [
@@ -489,7 +489,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
       wifiAvailable: z.boolean().default(true),
       esimInstalled: z.boolean().optional(),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: false },
+    annotations: { title: "Troubleshoot an eSIM connection", ...readOnlyAnnotations, openWorldHint: false },
   }, async (input) => {
     const issueChecks: Record<typeof input.issue, string[]> = {
       "cannot-install": [
@@ -564,7 +564,7 @@ export function registerExpandedToolsAndPrompts(server: McpServer) {
         if (distinct.size !== devices.length) context.addIssue({ code: z.ZodIssueCode.custom, message: "Provide two to six distinct device models; do not duplicate a device." });
       }),
     },
-    annotations: { ...readOnlyAnnotations, openWorldHint: true },
+    annotations: { title: "Check a group of devices for eSIM readiness", ...readOnlyAnnotations, openWorldHint: true },
   }, async (input) => {
     const devices = await Promise.all(input.devices.map(async (device, index) => {
       try {
