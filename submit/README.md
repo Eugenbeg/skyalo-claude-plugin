@@ -10,11 +10,11 @@
 | Category | Travel |
 | Publisher | Epic Star LLC |
 | Website | https://skyalo.com/en |
-| MCP URL | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/mcp |
-| Documentation | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/docs |
-| Privacy | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/privacy |
+| MCP URL | https://skyalo.com/claude/mcp |
+| Documentation | https://skyalo.com/claude/docs |
+| Privacy | https://skyalo.com/claude/privacy |
 | Support | https://skyalo.com/en/contact |
-| Icon | https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/icon.png and [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
+| Icon | https://skyalo.com/claude/icon.png and [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
 | Transport | Streamable HTTP, one endpoint URL for all users |
 | Authentication | None |
 | Access | Nine read-only tools and ten prompts |
@@ -28,7 +28,7 @@ The connector asks for itinerary, plan filters, device model, or basic setup det
 - GitHub repository: `Eugenbeg/skyalo-claude-plugin`
 - Plugin path: `plugin`
 - Branch: `main`
-- Version: `1.0.3`
+- Version: `1.0.4`
 
 Anthropic asks for one submission per remote connector and one per plugin bundle. Submit both from the organization that should own the listings. Use the same MCP URL for both. GitHub can be private during review and must be public when the plugin is published.
 

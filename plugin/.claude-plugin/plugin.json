@@ -1,12 +1,12 @@
 {
   "name": "skyalo-esim-travel",
   "displayName": "Skyalo eSIM",
-  "version": "1.0.3",
-  "description": "Plan travel data, check eSIM compatibility, and browse Skyalo plans. Only the trip, device, or setup fields required by a tool are sent to the Skyalo-operated MCP service at skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io.",
+  "version": "1.0.4",
+  "description": "Plan travel data, check eSIM compatibility, and browse Skyalo plans. Only the trip, device, or setup fields required by a tool are sent to the Skyalo-operated MCP service at skyalo.com/claude.",
   "author": {
     "name": "Epic Star LLC",
     "url": "https://skyalo.com/en"
   },
-  "homepage": "https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/docs",
-  "privacyPolicyUrl": "https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/privacy"
+  "homepage": "https://skyalo.com/claude/docs",
+  "privacyPolicyUrl": "https://skyalo.com/claude/privacy"
 }

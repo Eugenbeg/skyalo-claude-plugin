@@ -13,8 +13,8 @@ The connector shares a product link after you ask to open or buy a selected plan
 
 ## Data sent to Skyalo
 
-The skill uses one declared remote connector, the [Skyalo-operated MCP service](https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/mcp) on its Dokploy deployment hostname. It sends only the fields needed for the selected tool, such as destination and trip length, plan preferences, phone model and region, or setup stage and issue type. General planning and setup guidance are computed by the MCP service. Live plan and device lookups use Skyalo's public first-party APIs at `skyalo.com`.
+The skill uses one declared remote connector, the [Skyalo-operated MCP service](https://skyalo.com/claude/mcp) at `skyalo.com/claude`, on Skyalo's own domain. It sends only the fields needed for the selected tool, such as destination and trip length, plan preferences, phone model and region, or setup stage and issue type. General planning and setup guidance are computed by the MCP service. Live plan and device lookups use Skyalo's public first-party APIs at `skyalo.com`.
 
 Claude chat text, conversation history, saved memory, files, documents, credentials, activation codes, and payment details are outside the connector's data flow. The service does not retain tool inputs or results. A product link is returned only on request, and the traveler chooses whether to open it.
 
-[Documentation](https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/docs) · [Privacy notice](https://skyalo-esim-claude-d82f3c-49-13-26-60.sslip.io/privacy) · [Support](https://skyalo.com/en/contact)
+[Documentation](https://skyalo.com/claude/docs) · [Privacy notice](https://skyalo.com/claude/privacy) · [Support](https://skyalo.com/en/contact)
