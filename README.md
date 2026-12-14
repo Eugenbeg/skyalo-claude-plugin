@@ -19,18 +19,7 @@ The server exposes Streamable HTTP at `http://localhost:8787/mcp`, documentation
 
 For separate hosting, build the included Dockerfile and deploy the container to a public HTTPS service. Set `SKYALO_MCP_PUBLIC_URL` to that service's full HTTPS MCP URL. The default container port is 8787 and the host can set `PORT`. The MCP server has no database or API keys. Update the bundle's `.mcp.json`, website links and submission fields together after the new deployment passes the same tests.
 
-The bundle points to `https://skyalo.com/claude/`, on Skyalo's own domain. The standalone Skyalo eSIM service runs in its own Dokploy project, and the skyalo.com web server forwards the `/claude/` path to it with the prefix removed, so `/claude/mcp` reaches the service's `/mcp`. Set `SKYALO_MCP_PUBLIC_URL=https://skyalo.com/claude/mcp` on the service. For example, in nginx:
-
-```nginx
-location /claude/ {
-    proxy_pass http://49.13.26.60:8787/;   # trailing slash strips /claude
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-Proto https;
-    proxy_buffering off;                   # Streamable HTTP responses
-    proxy_read_timeout 300s;
-}
-```
+The bundle points to `https://skyalo.com/apps/claude/`, on Skyalo's own domain. The standalone Skyalo eSIM service runs in its own Dokploy project. The skyalo.com web app (`flygomel/skyalo-monorepo`, `APP_GATEWAYS` in `apps/web/next.config.ts`) forwards `/apps/claude/*` to that service with the prefix kept, and the service serves the same routes at the root and under `/apps/claude`, so `https://skyalo.com/apps/claude/mcp` reaches its `/mcp`. Set `SKYALO_MCP_PUBLIC_URL=https://skyalo.com/apps/claude/mcp` on the service; this is also the default.
 
 The existing Skyalo APIs supply the public catalog and device data.
 
@@ -38,7 +27,7 @@ The existing Skyalo APIs supply the public catalog and device data.
 
 ```sh
 npm test
-SKYALO_TEST_MCP_URL=https://skyalo.com/claude/mcp node --test test/connector.test.mjs
+SKYALO_TEST_MCP_URL=https://skyalo.com/apps/claude/mcp node --test test/connector.test.mjs
 claude plugin validate ./plugin
 ```
 

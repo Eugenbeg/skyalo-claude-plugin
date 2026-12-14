@@ -10,11 +10,11 @@
 | Category | Travel |
 | Publisher | Epic Star LLC |
 | Website | https://skyalo.com/en |
-| MCP URL | https://skyalo.com/claude/mcp |
-| Documentation | https://skyalo.com/claude/docs |
-| Privacy | https://skyalo.com/claude/privacy |
+| MCP URL | https://skyalo.com/apps/claude/mcp |
+| Documentation | https://skyalo.com/apps/claude/docs |
+| Privacy | https://skyalo.com/apps/claude/privacy |
 | Support | https://skyalo.com/en/contact |
-| Icon | https://skyalo.com/claude/icon.png and [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
+| Icon | https://skyalo.com/apps/claude/icon.png and [512 × 512 PNG](../plugin/.claude-plugin/icon.png) |
 | Transport | Streamable HTTP, one endpoint URL for all users |
 | Authentication | None |
 | Access | Nine read-only tools and ten prompts |

@@ -6,7 +6,10 @@ import { z } from "zod";
 import { registerExpandedToolsAndPrompts } from "./expanded.js";
 
 const allowedOrigins = new Set(["https://claude.ai", "https://www.claude.ai", ...(process.env.MCP_ALLOWED_ORIGINS || "").split(",").map((value) => value.trim()).filter(Boolean)]);
-const publicUrl = new URL(process.env.SKYALO_MCP_PUBLIC_URL || "http://localhost:8787/mcp");
+const publicUrl = new URL(process.env.SKYALO_MCP_PUBLIC_URL || "https://skyalo.com/apps/claude/mcp");
+// skyalo.com forwards /apps/claude/* to this service with the prefix kept; serve the same routes at the root and under the prefix.
+const gatewayPrefixes = [...new Set(["/apps/claude", publicUrl.pathname.replace(/\/mcp\/?$/, "")])].filter((prefix) => prefix && prefix !== "/");
+function stripGatewayPrefix(pathname: string) { for (const prefix of gatewayPrefixes) { if (pathname === prefix) return "/"; if (pathname.startsWith(`${prefix}/`)) return pathname.slice(prefix.length); } return pathname; }
 const publicMcpUrl = publicUrl.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const connectorIcon = readFileSync(new URL("../public/icon-512.png", import.meta.url));
 const tools = ["build_travel_connectivity_guide", "browse_skyalo_destinations", "search_skyalo_esim_plans", "compare_skyalo_esim_plans", "build_multi_stop_skyalo_plan_map", "check_esim_device_compatibility", "check_multiple_devices_esim_readiness", "build_esim_installation_checklist", "troubleshoot_esim_connection"];
@@ -103,6 +106,7 @@ function cors(origin: string | undefined, response: ServerResponse) { response.s
 const httpServer = createServer(async (request: IncomingMessage, response: ServerResponse) => {
   const origin = request.headers.origin; if (origin && !allowedOrigins.has(origin)) return void response.writeHead(403).end("Origin not allowed");
   const url = new URL(request.url || "/", "http://localhost");
+  url.pathname = stripGatewayPrefix(url.pathname);
   if (request.method === "OPTIONS" && url.pathname === "/mcp") { cors(origin, response); return void response.writeHead(204).end(); }
   if (request.method === "GET" && url.pathname === "/privacy") return void response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" }).end(privacyPage);
   if (request.method === "GET" && url.pathname === "/docs") return void response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" }).end(docsPage);
